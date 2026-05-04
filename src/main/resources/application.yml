@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: erp-crm-service
+
+  config:
+    import: "optional:configserver:http://erp-config:8888"
+
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: email.perusahaan.anda@gmail.com
+    password: xxxx-xxxx-xxxx-xxxx
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    hostname: erp-crm
+
+  client:
+    service-url:
+      defaultZone: http://erp-discovery:8761/eureka/
+
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+#spring:
+#  application:
+#    name: erp-crm-service
+#  config:
+#    import: "optional:configserver:http://localhost:8888"
+#    
+#  jackson:
+#    serialization:
+#      fail-on-empty-beans: false
+#      
+#  mail:
+#    host: smtp.gmail.com
+#    port: 587
+#    username: email.perusahaan.anda@gmail.com
+#    password: xxxx-xxxx-xxxx-xxxx             # Masukkan 16 digit App Password di sini
+#    properties:
+#      mail:
+#        smtp:
+#          auth: true
+#          starttls:
+#            enable: true
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
